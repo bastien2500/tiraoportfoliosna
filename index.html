@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mhil Ivan Tirao | Computer Engineering, Networks &amp; Security</title>
+<meta name="description" content="Portfolio of Mhil Ivan Tirao, a computer engineering student specializing in systems and network administration and network security.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1319'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 9-9 12-5-3-9-6-9-12V8z' fill='none' stroke='%23ffb454' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1319; --panel:#131b23; --line:#243240; --text:#d3dde6; --dim:#7f93a5;
+  --amber:#ffb454; --cyan:#5ccfe6; --red:#f07178;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}
+a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+[hidden]{display:none!important}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+
+header.bar{position:sticky;top:0;z-index:5;background:rgba(13,19,25,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;padding-top:.75rem;padding-bottom:.75rem}
+.brand{font:600 .95rem var(--mono);color:var(--text);text-decoration:none}
+.brand span{color:var(--amber)}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{font:400 .85rem var(--mono);color:var(--dim);text-decoration:none}
+nav a:hover{color:var(--amber)}
+
+/* hero terminal */
+.hero{padding:3rem 0 2rem}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.term-top{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;border-bottom:1px solid var(--line);font:400 .78rem var(--mono);color:var(--dim)}
+.dot{width:.65rem;height:.65rem;border-radius:50%;background:var(--line)}
+.dot:first-child{background:var(--red)}
+.term-top span{margin-left:.5rem}
+.term-body{padding:1.25rem 1.4rem 1.5rem;font:400 .95rem/1.7 var(--mono)}
+.line{margin:0}
+.cmd .p{color:var(--amber);margin-right:.6rem}
+.out{color:var(--text);margin-bottom:.9rem}
+.out b{color:var(--cyan);font-weight:600;display:inline-block;min-width:6.2rem}
+h1{margin:.2rem 0 1rem;font:800 clamp(2.6rem,9vw,4.6rem)/1 var(--mono);letter-spacing:-.03em;color:var(--text)}
+.cursor{display:inline-block;width:.6em;height:1.1em;background:var(--amber);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+section{padding:3rem 0 1rem}
+h2{margin:0 0 1.4rem;font:600 1.15rem var(--mono);color:var(--amber)}
+h2::before{content:"~/";color:var(--dim)}
+.lead{max-width:44rem;margin:0 0 1rem}
+
+/* stack + skills */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.1rem}
+.box{border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;background:var(--panel)}
+.box h3{margin:0 0 .6rem;font:600 .9rem var(--mono);color:var(--cyan)}
+.box ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.box li{font:400 .8rem var(--mono);padding:.15rem .55rem;border:1px solid var(--line);border-radius:3px;color:var(--text)}
+
+/* projects */
+.proj{display:grid;gap:1.1rem}
+.p{margin:0}
+article{border-left:3px solid var(--line);padding:.2rem 0 .2rem 1.1rem}
+article.built{border-left-color:var(--amber)}
+article.concept{border-left-color:var(--cyan)}
+article.exploring{border-left-color:var(--dim)}
+article h3{margin:0;font:600 1.05rem var(--sans);display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap}
+.status{font:400 .75rem var(--mono);color:var(--dim)}
+article p{margin:.35rem 0 .6rem;max-width:46rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.tags li{font:400 .75rem var(--mono);color:var(--dim)}
+.tags li+li::before{content:"/";margin-right:.4rem;color:var(--line)}
+
+.contact a{font-family:var(--mono)}
+.contact ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding:1.4rem 0 2.5rem;font:400 .8rem var(--mono);color:var(--dim)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+@media (max-width:30rem){.out b{display:block;min-width:0}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">mhil<span>@</span>portfolio</a>
+    <nav aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#stack">stack</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="term" id="term" role="img" aria-label="Terminal introducing Mhil, a computer engineering student focused on networks and security">
+      <div class="term-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>mhil@homelab: ~</span></div>
+      <div class="term-body" aria-hidden="false">
+        <p class="line cmd" data-l><span class="p">$</span><span class="txt">whoami</span></p>
+        <h1 class="line" data-l>Mhil</h1>
+        <p class="line cmd" data-l><span class="p">$</span><span class="txt">cat profile.txt</span></p>
+        <p class="line out" data-l><b>name</b>Mhil Ivan Tirao<br><b>studying</b>BS Computer Engineering, CpE 4B<br><b>school</b>Pangasinan State University, Urdaneta Campus<br><b>focus</b>Systems &amp; Network Administration (SNA)</p>
+        <p class="line cmd" data-l><span class="p">$</span><span class="txt">./build --secure --self-hosted</span></p>
+        <p class="line out" data-l>I build and defend networks, run my own servers, and write software that has to hold up under real use.<span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="about">
+      <h2>about</h2>
+      <p class="lead">I'm a computer engineering student specializing in systems and network administration. My lab work covers routing and switching, firewalls, packet analysis, and server deployment, and I like turning that into things people actually use on campus.</p>
+      <p class="lead">I prefer open-source, locally hosted stacks, and most of my projects run on a Raspberry Pi or a Mini PC at home before they go anywhere else.</p>
+    </section>
+
+    <section id="stack">
+      <h2>stack</h2>
+      <div class="grid">
+        <div class="box"><h3>Networking</h3><ul><li>Cisco IOS</li><li>Packet Tracer</li><li>VLAN</li><li>OSPF</li><li>EIGRP</li><li>RIPng</li><li>STP</li></ul></div>
+        <div class="box"><h3>Systems</h3><ul><li>Linux</li><li>Kali</li><li>Docker</li><li>Portainer</li><li>VMware</li><li>Windows NLB</li></ul></div>
+        <div class="box"><h3>Monitoring &amp; services</h3><ul><li>Zabbix</li><li>Nextcloud</li><li>OpenMediaVault</li><li>Samba</li><li>Syncthing</li><li>Glances</li></ul></div>
+        <div class="box"><h3>Security tools</h3><ul><li>Wireshark</li><li>iptables</li><li>Tor</li><li>Tails</li><li>VeraCrypt</li><li>Signal</li></ul></div>
+        <div class="box"><h3>Web</h3><ul><li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Supabase</li><li>Vercel</li><li>Apps Script</li></ul></div>
+        <div class="box"><h3>Hardware &amp; low level</h3><ul><li>Raspberry Pi</li><li>ESP32</li><li>Mini PC</li><li>Intel 8086 assembly</li><li>OpenCV</li></ul></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>skills</h2>
+      <div class="grid">
+        <div class="box"><h3>Network defense</h3><p class="p">Segmenting networks with VLANs and inter-VLAN routing, writing iptables rules, and inspecting traffic with Wireshark to see what is actually on the wire.</p></div>
+        <div class="box"><h3>Server administration</h3><p class="p">Deploying and maintaining Linux services in containers and VMs, including NAS, CMS, file sync, and automatic web server failover.</p></div>
+        <div class="box"><h3>Monitoring</h3><p class="p">Setting up Zabbix and Glances so a failing service or host shows up before users report it.</p></div>
+        <div class="box"><h3>Privacy &amp; threat awareness</h3><p class="p">Coursework and group research on anonymity tools and on the Cyberthreat Defense Report, with a habit of asking how each system could be abused.</p></div>
+        <div class="box"><h3>Secure web development</h3><p class="p">Building full-stack apps with login lockout and access control, backed by PostgreSQL or Supabase.</p></div>
+        <div class="box"><h3>Documentation</h3><p class="p">Writing lab manuals and reports that someone else can follow step by step to reproduce a setup.</p></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>projects</h2>
+      <div class="proj">
+        <article class="built">
+          <h3>GuideMe <span class="status">built</span></h3>
+          <p>A touchscreen kiosk for the campus Admission and Guidance Office.</p>
+          <ul class="tags"><li>kiosk</li><li>campus services</li></ul>
+        </article>
+        <article class="built">
+          <h3>PSU Admission Status Tracker <span class="status">built</span></h3>
+          <p>An admission status tracker for PSU Urdaneta with a login lockout system to resist brute-force attempts. I also planned stress tests for the high-concurrency exam day scenario.</p>
+          <ul class="tags"><li>Google Apps Script</li><li>auth hardening</li><li>load testing</li></ul>
+        </article>
+        <article class="built">
+          <h3>Face recognition on a Raspberry Pi <span class="status">built</span></h3>
+          <p>A facial recognition system running on a Raspberry Pi using OpenCV's LBPH recognizer.</p>
+          <ul class="tags"><li>Raspberry Pi</li><li>OpenCV</li><li>LBPH</li></ul>
+        </article>
+        <article class="built">
+          <h3>CCTV deployment with network hardening <span class="status">built</span></h3>
+          <p>A Hikvision CCTV setup protected with Cisco network security measures, so cameras are not left exposed on a flat network.</p>
+          <ul class="tags"><li>Hikvision</li><li>Cisco</li><li>network security</li></ul>
+        </article>
+        <article class="concept">
+          <h3>Smart Basket <span class="status">concept</span></h3>
+          <p>An NFC-based library checkout design hosted locally on a Mini PC, with an ESP32 and PN532 reader talking to a React and FastAPI backend.</p>
+          <ul class="tags"><li>ESP32</li><li>PN532</li><li>React</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>contact</h2>
+      <ul>
+        <li>GitHub: <a href="https://github.com/bastien2500">github.com/bastien2500</a></li>
+        <li>Email: <a href="mailto:mhiltirao@gmail.com">mhiltirao@gmail.com</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Mhil Ivan Tirao, 2026. Hosted as a static page, no trackers.</div>
+</footer>
+
+<script>
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var lines = Array.prototype.slice.call(document.querySelectorAll('#term [data-l]'));
+  var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+  lines.forEach(function(l){ l.hidden = true; });
+  (async function(){
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      l.hidden = false;
+      if (l.classList.contains('cmd')) {
+        var t = l.querySelector('.txt'), full = t.textContent;
+        t.textContent = '';
+        for (var c = 0; c < full.length; c++) { t.textContent += full[c]; await sleep(32); }
+        await sleep(260);
+      } else {
+        await sleep(160);
+      }
+    }
+  })();
+})();
+</script>
+</body>
+</html>
